@@ -122,10 +122,12 @@ class Board:
 
     def current(self) -> OptionalPlayer:
         """..."""
-        if self.turn() % 2 == 1:
-            return 0
+        if self.over():
+            return None
+        elif self.turn() % 2 == 1:
+            return WHITE
         else:
-            return 1
+            return BLACK
 
     def winner(self) -> OptionalPlayer:
         """Retorna quin jugador és el guanyador de la partida, si encara no ha guanyat cap dels dos retorna None."""
@@ -139,75 +141,23 @@ class Board:
         """Retorna si la partida ha acabat o no."""
         return self.off(WHITE) == 15 or self.off(BLACK) == 15
     
-
     def valid_moves(self) -> list[Move]:
-        """Retorna una llista amb tots els moviments vàlids del tauler actual. DETALLAR MÉS"""
-        dice = self.dice()
-        moves: list[Move] = []
-
-        for i in range(-1, 24):
-            if i == -1 or (i != -1 and self.cell(i) > 0):
-                move1 = Move([Jump(i, dice.die1), Jump(i+dice.die1, dice.die2)])  #Moure dues vegades la mateixa fitxa
-                move2 = Move([Jump(i, dice.die2), Jump(i+dice.die2, dice.die1)])  #Moure dues vegades la mateixa fitxa però amb un ordre diferent de daus
-                self.add_if_valid(move1, moves)
-                self.add_if_valid(move2, moves)
-                for j in range(-1, 24):
-                    if (i == -1 and j == -1) or (j != -1 and(i != j or self.cell(j) > 1)):
-                        move1 = Move([Jump(i, dice.die1), Jump(j, dice.die2)])
-                        move2 = Move([Jump(i, dice.die2), Jump(j, dice.die1)])
-                        self.add_if_valid(move1, moves)
-                        self.add_if_valid(move2, moves)
-
-        if not moves: # Si no hi ha cap moviment possible utilitzant els dos daus probar amb només un 
-            for i in range(-1, 24):
-                move1 = Move([Jump(i, dice.die1)])
-                move2 = Move([Jump(i, dice.die2)])
-                self.add_if_valid(move1, moves)
-                self.add_if_valid(move2, moves)
-
-        return moves
+        """Retorna una llista amb tots els moviments vàlids del tauler actual."""
+        if self.dice().is_double():
+            return self._valid_moves_double()
+        else:
+            return self._valid_moves_not_double()
          
     def is_valid_move(self, move: Move) -> bool:
-        """Retorna si un moviment donat és vàlid. Prec: DETALLAR MÉS"""
-        # Mirar si hi ha fitxes a la barra
-        # Mirar si cau en una casella on hi ha fitxes contràries
-        # Mirar si es poden treure fitxes o no
-
-        bar = self.bar(self.current())
-        cells = self.cells()
-
-        for jump in move.jumps:
-            new_position = jump.point + jump.pips
-            if bar > 0:
-                if jump.point != -1:
-                    return False
-            else:
-                if jump.point == -1:
-                    return False
-            
-            if new_position > 23:
-                if not self.can_bear_off():
-                    return False
-                # Veure quines pot treure i quines no
-            else:
-                if self.occupied(new_position):
-                    return False
-                
-            if jump.point == -1:
-                bar -= 1
-            else:
-                cells[jump.point] -= 1
-            cells[new_position] += 1
-
-        return True
+        """Retorna si un moviment és vàlid en un tauler donat."""
+        return move in self.valid_moves()
         
     def play(self, move: Move) -> Board:
         """Retorna el tauler resultant d'aplicar un moviment al tauler actual. Prec: el moviment ha de ser legal."""
         player = self.current()
         assert player is not None
         cells = self.cells()
-        bar_current = self.bar(player)
-        bar_oponent = self.bar(abs(player -1))
+        bar_current, bar_oponent = self.bar(player), self.bar(self._opponent(player))
 
         for jump in move.jumps:
             new_position = jump.point + jump.pips
@@ -228,16 +178,63 @@ class Board:
     def next(self, dice: Dice) -> Board:
         """Retorna el tauler amb els daus i jugador següents."""
         return Board(dice.copy(), self.turn()+1, self.cells(), self._barW, self._barB)
+    
+    def _validate(self, move: Move) -> bool:
+        """Valida que un moviment és legal. No té en compte si es fan el màxim de moviments possibles."""
+        # Mirar si hi ha fitxes a la barra
+        # Mirar si cau en una casella on hi ha fitxes contràries
+        # Mirar si es poden treure fitxes o no
+        player = self.current()
+        assert player is not None
+        bar = self.bar(player)
+        cells = self.cells()
 
-    def add_if_valid(self, move: Move, moves: list[Move]) -> None:
+        for jump in move.jumps:
+            new_position = jump.point + jump.pips
+            if bar > 0:
+                if jump.point != -1:
+                    return False
+            else:
+                if jump.point == -1:
+                    return False
+                if not cells[jump.point] > 0:
+                    return False
+            
+            if new_position > 23:
+                if not self._can_bear_off():
+                    return False
+                else:
+                    if new_position == 24:
+                        return True
+                    elif new_position < 24:
+                        return True
+                    else:
+                        for i in range(18, jump.point): # Si té fitxes a casa més a l'esquerra ha de tirar aquelles.
+                            if cells[i] > 0:
+                                return False
+            else:
+                if self._occupied(new_position):
+                    return False
+                
+            if jump.point == -1:
+                bar -= 1
+            else:
+                cells[jump.point] -= 1
+            cells[new_position] += 1
+
+        return True
+
+    def _add_if_valid(self, move: Move, moves: list[Move]) -> None:
         """Afegeix un moviment a la llista moves si aquest moviment és vàlid."""
-        if self.is_valid_move(move):
+        if self._validate(move):
             moves.append(move)
 
-    def can_bear_off(self) -> bool:
+    def _can_bear_off(self) -> bool:
         """Retorna si es poden treure fitxes del tauler (bear off). 
         És a dir, retorna si totes les fitxes del jugador estan a 'casa'."""
-        if self.bar(0) != 0:  # Canviar segons el jugador MIRAR
+        player = self.current()
+        assert player is not None
+        if self.bar(player) != 0:  # Canviar segons el jugador MIRAR
             return False
         for i in range(18):
             if self.cell(i) > 0:
@@ -245,8 +242,64 @@ class Board:
             
         return True
     
-    def occupied(self, i: int) -> bool:
+    def _occupied(self, i: int) -> bool:
         """Retorna si la casella i està ocupada per dos o més fitxes contràries."""
         if self.cell(i) < -1:
             return True
         return False
+    
+    def _opponent(self, player: Player) -> Player:
+        """Retorna el jugador contrari a un jugador donat."""
+        if player == WHITE:
+            return BLACK
+        return WHITE
+    
+    def _valid_moves_not_double(self) -> list[Move]:
+        """Retorna una llista amb tots els moviments vàlids del tauler actual si el dau NO és doble. 
+        En el cas que el dau sigui doble, cal cridar a valid_moves_if_double()."""
+        dice = self.dice()
+        moves: list[Move] = []
+
+        """Provar totes les combinacions possibles amb dos daus, començant primer per un i després per l'altre.
+        Abans d'afegir un moviment a la llista moves comprova que el moviment és vàlid."""
+
+        for i in range(-1, 24):
+            if i == -1 or self.cell(i) > 0:
+                move1 = Move([Jump(i, dice.die1), Jump(i+dice.die1, dice.die2)])  #Moure dues vegades la mateixa fitxa
+                move2 = Move([Jump(i, dice.die2), Jump(i+dice.die2, dice.die1)])  #Moure dues vegades la mateixa fitxa però amb un ordre diferent de daus
+                self._add_if_valid(move1, moves)
+                self._add_if_valid(move2, moves)
+                for j in range(-1, 24):
+                    if j == -1 or self.cell(j) > 0: 
+                        move1 = Move([Jump(i, dice.die1), Jump(j, dice.die2)])
+                        move2 = Move([Jump(i, dice.die2), Jump(j, dice.die1)])
+                        self._add_if_valid(move1, moves)
+                        self._add_if_valid(move2, moves)
+
+        if not moves: # Si no hi ha cap moviment possible utilitzant els dos daus probar amb el més gran
+            dice_max = max(dice.die1, dice.die2)
+            for i in range(-1, 24):
+                move = Move([Jump(i, dice_max)])
+                self._add_if_valid(move, moves)
+            
+        if not moves: # Prova amb només un, però ara amb el més petit
+            dice_min = min(dice.die1, dice.die2)
+            for i in range(-1, 24):
+                move = Move([Jump(i, dice_min)])
+                self._add_if_valid(move, moves)
+
+        return moves
+    
+    def _valid_moves_double(self) -> list[Move]:
+        """Retorna tots els moviments vàlids si el dau és doble."""
+        moves_double: list[Move] = []
+
+        moves = self._valid_moves_not_double()
+        for move in moves:
+            intermediate_board = self.play(move)
+            moves2 = intermediate_board._valid_moves_not_double()
+            for i, move2 in enumerate(moves2):
+                if move2 != moves2[i-1]:
+                    moves_double.append(Move(move.jumps+move2.jumps))
+
+        return moves_double
