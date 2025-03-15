@@ -82,8 +82,9 @@ class Board:
 
     def flip(self) -> Board:
         """..."""
-        cells_invertit = [-self._cells[i] for i in range(23, -1, -1)]
-        return Board(self._dice.copy(), self.turn(), cells_invertit, self._barW, self._barB)
+        cells = self.cells()
+        cells_invertit = [-cells[i] for i in range(23, -1, -1)]
+        return Board(self._dice.copy(), self.turn(), cells_invertit[:], self._barW, self._barB)
 
     def cells(self) -> list[int]:
         """Retorna una llista de l'estat actual de les caselles en el tauler."""
@@ -108,9 +109,9 @@ class Board:
                 if cell > 0:
                     white_checkers += cell
         if player == WHITE:
-            return 15 - white_checkers
+            return 15 - white_checkers - self._barW
         else:
-            return 15 + sum(self._cells) - white_checkers     # Retorna les que estan fora negres
+            return 15 + sum(self._cells) - white_checkers - self._barB   # Retorna les que estan fora negres
 
     def dice(self) -> Dice:
         """Retorna una còpia dels daus del tauler."""
@@ -154,6 +155,7 @@ class Board:
         
     def play(self, move: Move) -> Board:
         """Retorna el tauler resultant d'aplicar un moviment al tauler actual. Prec: el moviment ha de ser legal."""
+
         player = self.current()
         assert player is not None
         cells = self.cells()
@@ -169,6 +171,7 @@ class Board:
             if new_position < 24:
                 if cells[new_position] < 0: # Hi ha una fitxa del jugador contrari (tenim la garantia que com a molt hi ha una per la prec. de que són moviments legals)
                     bar_oponent += 1
+                    cells[new_position] += 1 # Per posar-ho a zero
                 cells[new_position] += 1
 
         if player == BLACK:
@@ -191,36 +194,41 @@ class Board:
 
         for jump in move.jumps:
             new_position = jump.point + jump.pips
+
             if bar > 0:
                 if jump.point != -1:
                     return False
             else:
                 if jump.point == -1:
                     return False
+                elif jump.point > 23:
+                    return False
                 if not cells[jump.point] > 0:
                     return False
             
             if new_position > 23:
-                if not self._can_bear_off():
+                if not self._can_bear_off(cells):
                     return False
                 else:
-                    if new_position == 24:
-                        return True
-                    elif new_position < 24:
-                        return True
-                    else:
+                    if new_position > 24:
                         for i in range(18, jump.point): # Si té fitxes a casa més a l'esquerra ha de tirar aquelles.
                             if cells[i] > 0:
                                 return False
             else:
                 if self._occupied(new_position):
                     return False
+                if self.cell(new_position) == -1: # Hi ha una fitxa de l'adversari
+                    cells[new_position] = 0
                 
+            # Actualitzar la fitxa que has mogut
             if jump.point == -1:
                 bar -= 1
             else:
                 cells[jump.point] -= 1
-            cells[new_position] += 1
+
+            # Actualitzar a on cau la fitxa:
+            if 0 <=  new_position < 24:
+                cells[new_position] += 1
 
         return True
 
@@ -229,7 +237,7 @@ class Board:
         if self._validate(move):
             moves.append(move)
 
-    def _can_bear_off(self) -> bool:
+    def _can_bear_off(self, cells: list[int]) -> bool:
         """Retorna si es poden treure fitxes del tauler (bear off). 
         És a dir, retorna si totes les fitxes del jugador estan a 'casa'."""
         player = self.current()
@@ -237,7 +245,7 @@ class Board:
         if self.bar(player) != 0:  # Canviar segons el jugador MIRAR
             return False
         for i in range(18):
-            if self.cell(i) > 0:
+            if cells[i] > 0:
                 return False
             
         return True
@@ -293,13 +301,15 @@ class Board:
     def _valid_moves_double(self) -> list[Move]:
         """Retorna tots els moviments vàlids si el dau és doble."""
         moves_double: list[Move] = []
-
         moves = self._valid_moves_not_double()
-        for move in moves:
-            intermediate_board = self.play(move)
-            moves2 = intermediate_board._valid_moves_not_double()
-            for i, move2 in enumerate(moves2):
-                if move2 != moves2[i-1]:
-                    moves_double.append(Move(move.jumps+move2.jumps))
+        
+        for j, move in enumerate(moves):
+            if move != moves[j-1]:
+                intermediate_board = self.play(move)
+                moves2 = intermediate_board._valid_moves_not_double()
+
+                for i, move2 in enumerate(moves2):
+                    if move2 != moves2[i-1]:
+                        moves_double.append(Move(move.jumps+move2.jumps))
 
         return moves_double

@@ -1,34 +1,48 @@
 from board import Board, WHITE, DiceCup, Move, Jump
 from show import show
-import yogi
+import sys
 
 
-def read_move() -> Move:
+def read_move(board: Board) -> Move:
     """..."""
-    n1 = yogi.read(int)
-    f1 = yogi.read(int)
-    n2 = yogi.read(int)
-    f2 = yogi.read(int)
-    return Move([Jump(n1, f1-n1), Jump(n2,f2-n2)])
+    move: list[Jump] = []
+    m = sys.stdin.readline()
+    m = m.split()
 
+    for i in range(0, len(m), 2):
+        p1, p2 = int(m[i]), int(m[i+1])
+        if p1 != -1:
+            p2 = p2 -p1
+            p1 -= 1
+
+        move.append(Jump(p1, p2))
+
+    if not board.is_valid_move(Move(move)):
+        print("Invalid move!")
+        return read_move(board)
+    return Move(move)
 
 def main() -> None:
     """..."""
 
-    seed = 123456
+    seed = 827
     cup = DiceCup(seed)
     board = Board(cup.roll())
     show(board)
     while not board.over():
         print("White move?")
-        move = read_move()
+        move = read_move(board)
         board = board.play(move)
         board = board.next(cup.roll())
         show(board)
         if not board.over():
             print("Black move?")
-            move = read_move()
+            
+            board = board.flip()
+            move = read_move(board)
+
             board = board.play(move)
+            board = board.flip()
             board = board.next(cup.roll())
             show(board)
     print(f"Winner: {'W' if board.winner() == WHITE else 'B'}")
