@@ -19,8 +19,11 @@ def read_move(board: Board) -> Move:
 
     if not board.is_valid_move(Move(move)):
         print("Invalid move!")
+        print()
         return read_move(board)
+    
     return Move(move)
+
 
 def main() -> None:
     """..."""
@@ -37,14 +40,13 @@ def main() -> None:
         show(board)
         if not board.over():
             print("Black move?")
-            
             board = board.flip()
             move = read_move(board)
-
             board = board.play(move)
             board = board.flip()
             board = board.next(cup.roll())
             show(board)
+
     print(f"Winner: {'W' if board.winner() == WHITE else 'B'}")
     print(f"Seed: {seed}")
 

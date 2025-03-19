@@ -40,7 +40,7 @@ class DiceCup:
         self._seed = seed
 
     def roll(self) -> Dice:
-        return Dice(self._next() % 6 + 1, self._next() % 6 + 1)
+        return Dice((self._next() % 1009)% 6 + 1, (self._next()% 1009) % 6 + 1)
 
     def _next(self) -> int:
         self._seed = (self._a * self._seed + self._c) % self._m
@@ -308,8 +308,11 @@ class Board:
         for j, move in enumerate(moves):
             if j == 0 or move != moves[j-1]:
                 intermediate_board = self.play(move)
+            
+                if intermediate_board.over():
+                    return moves
+                
                 moves2 = intermediate_board._valid_moves_not_double()
-
                 for i, move2 in enumerate(moves2):
                     if i == 0 or move2 != moves2[i-1]:
                         moves_double.append(Move(move.jumps+move2.jumps))
