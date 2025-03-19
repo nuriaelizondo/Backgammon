@@ -273,10 +273,12 @@ class Board:
 
         for i in range(-1, 24):
             if i == -1 or self.cell(i) > 0:
-                move1 = Move([Jump(i, dice.die1), Jump(i+dice.die1, dice.die2)])  #Moure dues vegades la mateixa fitxa
-                move2 = Move([Jump(i, dice.die2), Jump(i+dice.die2, dice.die1)])  #Moure dues vegades la mateixa fitxa però amb un ordre diferent de daus
-                self._add_if_valid(move1, moves)
-                self._add_if_valid(move2, moves)
+                if i+dice.die1 > 23 or self.cell(i+dice.die1) < 1: # Per no repetir moviments
+                    move1 = Move([Jump(i, dice.die1), Jump(i+dice.die1, dice.die2)])  #Moure dues vegades la mateixa fitxa
+                    self._add_if_valid(move1, moves)
+                if i+dice.die2 > 23 or self.cell(i+dice.die2) < 1:
+                    move2 = Move([Jump(i, dice.die2), Jump(i+dice.die2, dice.die1)])  #Moure dues vegades la mateixa fitxa però amb un ordre diferent de daus
+                    self._add_if_valid(move2, moves)
                 for j in range(-1, 24):
                     if j == -1 or self.cell(j) > 0: 
                         move1 = Move([Jump(i, dice.die1), Jump(j, dice.die2)])
@@ -304,12 +306,12 @@ class Board:
         moves = self._valid_moves_not_double()
         
         for j, move in enumerate(moves):
-            if move != moves[j-1]:
+            if j == 0 or move != moves[j-1]:
                 intermediate_board = self.play(move)
                 moves2 = intermediate_board._valid_moves_not_double()
 
                 for i, move2 in enumerate(moves2):
-                    if move2 != moves2[i-1]:
+                    if i == 0 or move2 != moves2[i-1]:
                         moves_double.append(Move(move.jumps+move2.jumps))
 
         return moves_double

@@ -25,7 +25,7 @@ def read_move(board: Board) -> Move:
 def main() -> None:
     """..."""
 
-    seed = 827
+    seed = 1004
     cup = DiceCup(seed)
     board = Board(cup.roll())
     show(board)
