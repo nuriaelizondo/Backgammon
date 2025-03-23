@@ -1,10 +1,10 @@
-"""..."""
-
 from board import Board, WHITE, DiceCup
 from show import show
 from bot import bot
 
 def main() -> None:
+    """Jugar una partida a Backgammon d'un bot contra un altre bot."""
+
     seed = 4000
     cup = DiceCup(seed)
     board = Board(cup.roll())
@@ -15,6 +15,7 @@ def main() -> None:
         board = board.play(move)
         board = board.next(cup.roll())
         show(board)
+
         if not board.over():
             print("Black move")
             board = board.flip()

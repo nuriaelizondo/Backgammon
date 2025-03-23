@@ -151,7 +151,10 @@ class Board:
          
     def is_valid_move(self, move: Move) -> bool:
         """Retorna si un moviment és vàlid en un tauler donat."""
-        return move in self.valid_moves()
+        v_moves = self.valid_moves()
+        if v_moves == [] and move.jumps == []:
+            return True
+        return move in v_moves
         
     def play(self, move: Move) -> Board:
         """Retorna el tauler resultant d'aplicar un moviment al tauler actual. Prec: el moviment ha de ser legal."""

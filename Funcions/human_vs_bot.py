@@ -1,12 +1,12 @@
-"""..."""
-
 from board import Board, WHITE, DiceCup
 from show import show
 from human_vs_human import read_move
 from bot import bot
 
 def main() -> None:
-    seed = 1004
+    """Permet jugar una partida d'un humà contra un bot. L'humà és sempre el jugador blanc."""
+
+    seed = 777
     cup = DiceCup(seed)
     board = Board(cup.roll())
     show(board)
@@ -16,6 +16,7 @@ def main() -> None:
         board = board.play(move)
         board = board.next(cup.roll())
         show(board)
+
         if not board.over():
             print("Black move")
             board = board.flip()

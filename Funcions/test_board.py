@@ -23,3 +23,7 @@ def test_dice_is_double():
     assert Dice(6, 6).is_double()
     assert not Dice(1, 2).is_double()
     assert not Dice(3, 4).is_double()
+
+def test_is_valid_move():
+
+def test_valid_moves():
