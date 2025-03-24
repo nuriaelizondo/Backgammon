@@ -10,6 +10,9 @@
 
 ## Com jugar?
 
++ **Exemple**
+    >>> 
+
 ## Decisions disseny
 Cada usuari té un identificador i un username.
 
@@ -24,5 +27,7 @@ La funció `valid_moves()` es recolza en quatre funcions auxiliars per tal de po
 * **_validate:** comprova que el moviment és vàlid amb la certesa que aquest moviment ha estat generat per - + `valid_moves_not_double`. Per tant, hi ha coses que no comprova, com per exemple que s'utilitzin els daus que han tocat a la tirada. Com coneixem els moviments que arriben a `validate`, tenim la garantia que algunes coses no passaran.
 - **_valid_moves_double:** prova a fer els primers dos moviments, generant-los amb `valid_moves_not_double`. Per cada moviment, el juga en un tauler intermig i torna a general els moviments vàlids "simples" d'aquest nou tauler. Per acabar junta els primers dos moviments amb els dos últims (totes les combinacions) intentant evitar repeticions.
 
-Totes quatre són funcions privades perquè individualment NO retornarien els moviments vàlids per tots els cassos. Com ja he dit, són funcions auxiliars.
-Finalment, `valid_moves` simplement el que fa és distingir si s'ha de cridar a fer moviments amb daus dobles o no.
+> [!IMPORTANT]
+> Totes quatre són funcions privades perquè individualment NO retornarien els moviments vàlids per tots els cassos. Com ja he dit, són funcions auxiliars.
+
+Finalment, `valid_moves` simplement el que fa és distingir si s'ha de fer un moviment amb daus dobles o no.
