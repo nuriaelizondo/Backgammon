@@ -9,7 +9,7 @@ def bot(board: Board) -> Move:
 
     for move in board.valid_moves():
         points = score(board, move)
-        if best_move == None or points > max_socore:
+        if best_move is None or points > max_socore:
             max_socore = points
             best_move = move
 
@@ -35,14 +35,12 @@ def score(board: Board, move: Move) -> int:
     off = final_board.off(player)
 
     for i in range(len(cells)):
-        if cells[i] > 0:
-
-            if cells[i] == 1:
-                if i >= 18:
-                    blots += 150
-                elif i < 8:
-                    blots += 50
-                else:
-                    blots += 100
+        if cells[i] == 1:
+            if i >= 18:
+                blots += 150
+            elif i < 8:
+                blots += 50
+            else:
+                blots += 100
     
-    return -blots + off*300 + 60*bar_op
+    return -blots + off*300 + 40*bar_op

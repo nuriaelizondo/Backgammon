@@ -6,17 +6,23 @@
 * `bot.py`: descripción de la funcionalidade 2a relacionada con la funcionalidad 2
 + `arena.py`: descripción de la funcionalidad 3
 
-<em> Estructura </em>
+## Estructura
 
-<em> Com jugar? </em>
+## Com jugar?
 
-<em> Decisions de disseny </em>
+## Decisions disseny
 Cada usuari té un identificador i un username.
 
 rad_move2 llegeix i valida un mov
 read_move demana un mov fins que no s'aixequi cap excepció
 
+# Board
+La funció `valid_moves()` es recolza en quatre funcions auxiliars per tal de poder donar tots els moviments vàlids del tauler. En primer lloc, `valid_moves_not_double` prepara les possibles combinacions de salts amb uns daus donats. Prova a moure dues vegades la mateixa fitxa, i després prova a moure una segona diferent. Abans d'afegir el moviment es crida a `add_if_valid`. Si una vegada es proven totes les combinacions la llista segueix buida, aleshores es proven els moviments amb només un dau (el més gran), i si continua buida, alsehores es prova amb el més petit.
 
+    - *_valid_moves_not_double:* genera les combinacions inicials
+    - *_add_if_valid:* s'encarrega d'agefir el moviment si és vàlid, això ho fa cridant `validate`
+    + *_validate:* comprova que el moviment és vàlid amb la certesa que aquest moviment ha estat generat per `valid_moves_not_double`. Per tant, hi ha coses que no comprova, com per exemple que s'utilitzin els daus que han tocat a la tirada. Com coneixem els moviments que arriben a `validate`, tenim la garantia que algunes coses no passaran.
+    * *_valid_moves_double:* prova a fer els primers dos moviments, generant-los amb `valid_moves_not_double`. Per cada moviment, el juga en un tauler intermig i torna a general els moviments vàlids "simples" d'aquest nou tauler. Per acabar junta els primers dos moviments amb els dos últims (totes les combinacions) intentant evitar repeticions.
 
-
-holaaa
+Totes quatre són funcions privades perquè individualment NO retornarien els moviments vàlids per tots els cassos. Com ja he dit, són funcions auxiliars.
+Finalment, `valid_moves` simplement el que fa és distingir si s'ha de cridar a fer moviments amb daus dobles o no.

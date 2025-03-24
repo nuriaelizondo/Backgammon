@@ -1,7 +1,6 @@
+import sys
 from board import Board, WHITE, DiceCup, Move, Jump
 from show import show
-import sys
-
 
 def read_move2(board: Board) -> Move:
     """Donat un tauler, llegeix un moviment i aixeca una excepció si aquest no és vàlid o la entrada és incorrecte."""
@@ -42,7 +41,7 @@ def read_move(board: Board) -> Move:
 def main() -> None:
     """Jugar una partida de backgammon entre dos humans."""
 
-    seed = 1004
+    seed = 444
     cup = DiceCup(seed)
     board = Board(cup.roll())
     show(board)

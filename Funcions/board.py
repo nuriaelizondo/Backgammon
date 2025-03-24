@@ -68,7 +68,8 @@ class Board:
     _barB: int
 
     def __init__(self, dice: Dice, turn: int = 1, cells: list[int] | None = None, barW: int = 0, barB: int = 0) -> None:
-        """..."""
+        """Constructor de la classe board. Per crear un tauler des de zero només calen com a paràmetre d'entrada els daus."""
+
         self._dice, self._turn = dice.copy(), turn
         self._barW, self._barB = barW, barB
         if cells is None:
@@ -106,8 +107,8 @@ class Board:
         """Retorna quantes fitxes ja ha tret un jugador."""
         white_checkers = 0      # Variable per indicar les fitxes que té actualment el jugador blanc al tauler
         for cell in self._cells:
-                if cell > 0:
-                    white_checkers += cell
+            if cell > 0:
+                white_checkers += cell
         if player == WHITE:
             return 15 - white_checkers - self._barW
         else:
@@ -152,7 +153,7 @@ class Board:
     def is_valid_move(self, move: Move) -> bool:
         """Retorna si un moviment és vàlid en un tauler donat."""
         v_moves = self.valid_moves()
-        if v_moves == [] and move.jumps == []:
+        if not v_moves and move.jumps == []:
             return True
         return move in v_moves
         
@@ -187,13 +188,9 @@ class Board:
     
     def _validate(self, move: Move) -> bool:
         """Valida que un moviment és legal. No té en compte si es fan el màxim de moviments possibles."""
-        # Mirar si hi ha fitxes a la barra
-        # Mirar si cau en una casella on hi ha fitxes contràries
-        # Mirar si es poden treure fitxes o no
         player = self.current()
         assert player is not None
-        bar = self.bar(player)
-        cells = self.cells()
+        bar, cells = self.bar(player), self.cells()
 
         for jump in move.jumps:
             new_position = jump.point + jump.pips
@@ -223,14 +220,12 @@ class Board:
                 if self.cell(new_position) == -1: # Hi ha una fitxa de l'adversari
                     cells[new_position] = 0
                 
-            # Actualitzar la fitxa que has mogut
-            if jump.point == -1:
+            if jump.point == -1:        # Actualitzar la fitxa que has mogut
                 bar -= 1
             else:
                 cells[jump.point] -= 1
 
-            # Actualitzar a on cau la fitxa:
-            if 0 <=  new_position < 24:
+            if 0 <=  new_position < 24:     # Actualitzar a on cau la fitxa:
                 cells[new_position] += 1
 
         return True

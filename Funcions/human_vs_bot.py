@@ -6,7 +6,7 @@ from bot import bot
 def main() -> None:
     """Permet jugar una partida d'un humà contra un bot. L'humà és sempre el jugador blanc."""
 
-    seed = 777
+    seed = 444
     cup = DiceCup(seed)
     board = Board(cup.roll())
     show(board)
