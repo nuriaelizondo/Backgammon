@@ -20,6 +20,7 @@ rad_move2 llegeix i valida un mov
 read_move demana un mov fins que no s'aixequi cap excepció
 
 ## Board
+### Valid_moves
 La funció `valid_moves()` es recolza en quatre funcions auxiliars per tal de poder donar tots els moviments vàlids del tauler. En primer lloc, `valid_moves_not_double` prepara les possibles combinacions de salts amb uns daus donats. Prova a moure dues vegades la mateixa fitxa, i després prova a moure una segona diferent. Abans d'afegir el moviment es crida a `add_if_valid`. Si una vegada es proven totes les combinacions la llista segueix buida, aleshores es proven els moviments amb només un dau (el més gran), i si continua buida, alsehores es prova amb el més petit.
 
 + **_valid_moves_not_double:** genera les combinacions inicials
@@ -31,3 +32,9 @@ La funció `valid_moves()` es recolza en quatre funcions auxiliars per tal de po
 > Totes quatre són funcions privades perquè individualment NO retornarien els moviments vàlids per tots els cassos. Com ja he dit, són funcions auxiliars.
 
 Finalment, `valid_moves` simplement el que fa és distingir si s'ha de fer un moviment amb daus dobles o no.
+
+### Altres funcions
+Per tal de poder implementar la lògica del joc, he hagut de crear altres funcions privades específiques:
++ **_can_bear_of**
+* **_occupied**
+- **_opponent**
