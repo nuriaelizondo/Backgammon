@@ -11,7 +11,7 @@
 ## Com jugar?
 
 + **Exemple**
-    >>> 
+    >>> TENIR EN COMPTE SI NO HI HA MOVIMENTS V
 
 ## Decisions disseny
 Cada usuari té un identificador i un username.
@@ -34,7 +34,16 @@ La funció `valid_moves()` es recolza en quatre funcions auxiliars per tal de po
 Finalment, `valid_moves` simplement el que fa és distingir si s'ha de fer un moviment amb daus dobles o no.
 
 ### Altres funcions
-Per tal de poder implementar la lògica del joc, he hagut de crear altres funcions privades específiques:
-+ **_can_bear_of**
-* **_occupied**
-- **_opponent**
+Per tal de poder implementar la lògica del joc, he hagut de crear altres funcions privades específiques: `_can_bear_of`, `_occupied` i `_opponent`. Totes tres són funcions prou senzilles, és a dir, amb veure l'especificació de cadascuna ja és prou per saber què fan.
+
+## El bot
+Per fer el bot he implementat la funció `score`, que donat un tauler et retorna la seva puntuació, tal com s'indicava a la pràctica. El bot escull el moviment que dona lloc altauler de millor puntuació.
+Per puntuar un tauler he tingut en compte les següents coses: 
+
+- Fitxes que es queden soles, especialment si es troben en posicions avançades del tauler
+- Matar fitxes de l'adversari
+- Treure fitxes fora (bear off)
+
+Implícitament, també es té en compte avançar les fitxes més llunyanes. Això es deu a que, si dos taulers tenen la mateixa puntuació, el "bot" escollirà sempre el que ha aparegut primer al llistat de moviments vàlids. Com `valid_moves` genera els moviments en ordre de caselles creixent, els primers moviments que apareixen són els de les fitxes que estan al principi.
+
+Pel que fa als aspectes que he comentat abans, he puntuat positivament treure fitxes fora i matar l'adversari, però aquesta última acció no suma tant. He decidit fer-ho així perquè sinó es feia massa pesat si el bot matava tota l'estona. A més, no sempre surt a compte matar. Deixar fitxes soles (bloats) penalitza. Aquesta penalització es fa per trams; com més avançada està la fitxa pitjor. 
