@@ -44,11 +44,11 @@ def generate_seed() -> int:
 
 
 class Arena:
-    _users: dict[str, User]            # Guardar als REGISTRATS usuaris amb el seu nom com a clau
-    _users_id: dict[int, str]          # Veure el nom d'un usuari mitjançant el seu identificador
-    _in: dict[str, User]               # Usuaris DINS de l'aplicació
-    _current_games: dict[int, Game]    # Partides que estan en curs
-    _file: str                         # Guardar la informació de l'arena en un fitxer
+    _users: dict[str, User]  
+    _users_id: dict[int, str]         
+    _in: dict[str, User]             
+    _current_games: dict[int, Game]   
+    _file: str                         
 
     def __init__(self, file: str, load_data: bool):
         """Contructor de la classe Arena."""
