@@ -15,7 +15,7 @@ Per tal de poder jugar s'ha dexecutar el programa `human_vs_human` (si es vol ju
 
 + **Exemple**
 ![terminal](images/moviment1.png 'terminal')
-    >>> TENIR EN COMPTE SI NO HI HA MOVIMENTS V
+>>> TENIR EN COMPTE SI NO HI HA MOVIMENTS V
 
 ## Decisions disseny
 Cada usuari té un identificador i un username.
