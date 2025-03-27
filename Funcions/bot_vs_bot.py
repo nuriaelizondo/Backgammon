@@ -5,7 +5,7 @@ from bot import bot
 def main() -> None:
     """Jugar una partida a Backgammon d'un bot contra un altre bot."""
 
-    seed = 4000
+    seed = 123456
     cup = DiceCup(seed)
     board = Board(cup.roll())
     show(board)

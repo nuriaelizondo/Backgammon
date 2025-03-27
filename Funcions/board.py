@@ -85,7 +85,7 @@ class Board:
         """..."""
         cells = self.cells()
         cells_invertit = [-cells[i] for i in range(23, -1, -1)]
-        return Board(self._dice.copy(), self.turn(), cells_invertit[:], self._barW, self._barB)
+        return Board(self._dice.copy(), self._turn, cells_invertit[:], self._barW, self._barB)
 
     def cells(self) -> list[int]:
         """Retorna una llista de l'estat actual de les caselles en el tauler."""
@@ -184,7 +184,7 @@ class Board:
 
     def next(self, dice: Dice) -> Board:
         """Retorna el tauler amb els daus i jugador següents."""
-        return Board(dice.copy(), self.turn()+1, self.cells(), self._barW, self._barB)
+        return Board(dice.copy(), self._turn + 1, self.cells(), self._barW, self._barB)
     
     def _validate(self, move: Move) -> bool:
         """Valida que un moviment és legal. No té en compte si es fan el màxim de moviments possibles."""
@@ -240,7 +240,7 @@ class Board:
         És a dir, retorna si totes les fitxes del jugador estan a 'casa'."""
         player = self.current()
         assert player is not None
-        if self.bar(player) != 0:  # Canviar segons el jugador MIRAR
+        if self.bar(player) != 0:  
             return False
         for i in range(18):
             if cells[i] > 0:
