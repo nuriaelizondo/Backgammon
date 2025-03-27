@@ -9,13 +9,23 @@
 ## Estructura
 
 ## Com jugar?
-Per tal de poder jugar s'ha dexecutar el programa `human_vs_human` (si es vol jugar persona contra persona) o el programa `human_vs_bot` (si es vol jugar contra la màquina) a la terminal. Els moviments es llegeixen a través de la funció `read_move()`. Els moviments que es volen fer en una tirada s'han de posar tots **a la mateixa línia**. Has de posar de quin punt a quin punt vols anar. Escribint cada moviment el seu inici i el seu final.
+Per tal de poder jugar s'ha dexecutar el programa `human_vs_human` (si es vol jugar persona contra persona) o el programa `human_vs_bot` (si es vol jugar contra la màquina) a la terminal. Els moviments es llegeixen a través de la funció `read_move()`. Els moviments que es volen fer en una tirada s'han de posar tots **a la mateixa línia**. Has de posar de quin punt a quin punt vols anar. Escribint cada moviment el seu inici i el seu final. Els números que s'han de posar són els que apareixen al tauler (de l'1 al 24). Per treure fitxes de la barra es considera que és la posició -1.
 
+> [!WARNING]
+> Si vols treure fitxes fora i es passen del 24, NO s'ha de posar sempre 35. S'ha de posar el que sumarien els daus **exactament**.
 
+Pel que fa a aquest últim avis... Si per exemple tenim una fitxa a la posició 22 i com a dau tenim un 5, per treure-la fora hauríem de posar: 22 27. (22 + 5 = 27)
+Finalment, si no hi ha moviments vàlids cal prèmer ENTER.
 
-+ **Exemple**
+Les fitxes vermelles corresponen al jugador blanc i les fitxes verdes al jugador verd. El blanc va d'esquerra a dreta i el negre a l'inrevés. Veureu que quan és el torn del jugador negre els números de les caselles van cap a l'altre sentit, és per facilitar a aquest jugador les seves tirades.
+
++ **Exemple per escriure moviments**
 ![terminal](images/Moviments1.png 'terminal')
->>> TENIR EN COMPTE SI NO HI HA MOVIMENTS V
+
+És el torn del blanc. Suposem que volem moure de la 12 a la 19 utilitzant els dos daus en la mateixa fitxa.
+
+        >>> 12 14 14 19  # primer utilitzem el dau 2 i després el cinc, fent una parada a la casella 14
+        >>> 12 19        # Això seria incorrecte
 
 ## Decisions disseny
 Cada usuari té un identificador i un username.
