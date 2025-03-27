@@ -36,7 +36,7 @@ def read_move(board: Board) -> Move:
             print("Invalid movement!\n")
 
         except IndexError:
-            print("Error en el format d'entrada, torna a escriure-ho\n")
+            print("Invalid input format, please try again.\n")
 
 def main() -> None:
     """Jugar una partida de backgammon entre dos humans."""

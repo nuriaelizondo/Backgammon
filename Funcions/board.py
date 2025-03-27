@@ -82,7 +82,8 @@ class Board:
         return Board(self._dice.copy(), self._turn, self._cells[:], self._barW, self._barB)
 
     def flip(self) -> Board:
-        """..."""
+        """Gira les caselles del tauler per a què sigui més fàcil treballar amb les fitxes negres.
+        Una vegada girat, totes les altres funcions del mòdul es poden aplicar per al jugador negre."""
         cells = self.cells()
         cells_invertit = [-cells[i] for i in range(23, -1, -1)]
         return Board(self._dice.copy(), self._turn, cells_invertit[:], self._barW, self._barB)
@@ -123,7 +124,7 @@ class Board:
         return self._turn
 
     def current(self) -> OptionalPlayer:
-        """..."""
+        """Retorna quin de qui és el torn actual, qui està jugant."""
         if self.over():
             return None
         elif self.turn() % 2 == 1:

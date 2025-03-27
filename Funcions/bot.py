@@ -21,6 +21,7 @@ def bot(board: Board) -> Move:
 def score(board: Board, move: Move) -> int:
     """Puntua un tauler donat en funció del jugador actual. Penalitza les fitxes que 
     queden soles (blots). Suma punts tenir fitxes fora i matar fitxes de l'adversari."""
+    
     player = board.current()
     assert player is not None
     final_board = board.play(move)

@@ -9,8 +9,12 @@
 ## Estructura
 
 ## Com jugar?
+Per tal de poder jugar s'ha dexecutar el programa `human_vs_human` (si es vol jugar persona contra persona) o el programa `human_vs_bot` (si es vol jugar contra la màquina) a la terminal. Els moviments es llegeixen a través de la funció `read_move()`. Els moviments que es volen fer en una tirada s'han de posar tots **a la mateixa línia**. Has de posar de quin punt a quin punt vols anar. Escribint cada moviment el seu inici i el seu final.
+
+
 
 + **Exemple**
+![terminal](images/moviment1.png 'terminal')
     >>> TENIR EN COMPTE SI NO HI HA MOVIMENTS V
 
 ## Decisions disseny
@@ -47,3 +51,7 @@ Per puntuar un tauler he tingut en compte les següents coses:
 Implícitament, també es té en compte avançar les fitxes més llunyanes. Això es deu a que, si dos taulers tenen la mateixa puntuació, el "bot" escollirà sempre el que ha aparegut primer al llistat de moviments vàlids. Com `valid_moves` genera els moviments en ordre de caselles creixent, els primers moviments que apareixen són els de les fitxes que estan al principi.
 
 Pel que fa als aspectes que he comentat abans, he puntuat positivament treure fitxes fora i matar l'adversari, però aquesta última acció no suma tant. He decidit fer-ho així perquè sinó es feia massa pesat si el bot matava tota l'estona. A més, no sempre surt a compte matar. Deixar fitxes soles (bloats) penalitza. Aquesta penalització es fa per trams; com més avançada està la fitxa pitjor. 
+
+## Arena
+
+## Tests

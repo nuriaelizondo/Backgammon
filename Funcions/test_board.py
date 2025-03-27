@@ -69,6 +69,7 @@ def test_is_valid_move():
     assert board.is_valid_move(Move([Jump(12, 4), Jump(5,4), Jump(5,4), Jump(5,4)]))
     assert board.is_valid_move(Move([Jump(5, 4), Jump(9,4), Jump(13,4), Jump(9,4)]))
     assert board.is_valid_move(Move([Jump(6, 4), Jump(6,4), Jump(6,4), Jump(6,4)]))
+
  
 def test_play():
     """Comprova si play funciona correctament."""

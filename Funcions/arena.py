@@ -1,6 +1,4 @@
-from board import Board, Move, DiceCup, WHITE, OptionalPlayer
-import human_vs_human
-from show import show
+from board import Board, Move, DiceCup, WHITE, BLACK, OptionalPlayer
 from dataclasses import dataclass
 from random import randint
 import pickle
@@ -37,7 +35,7 @@ class Game:
     players: tuple[User,User]
     board: Board
     moves: list[Move]
-    end: bool = False
+    end: bool
 
 def generate_seed() -> int:
     """Genera un número aleatori entre 1000 i 100000 per fer sevir com a llavor."""
@@ -50,9 +48,18 @@ class Arena:
     _users_id: dict[int, str]          # Veure el nom d'un usuari mitjançant el seu identificador
     _in: dict[str, User]               # Usuaris DINS de l'aplicació
     _current_games: dict[int, Game]    # Partides que estan en curs
+    _file: str                         # Guardar la informació de l'arena en un fitxer
 
-    def __init__(self, ):
+    def __init__(self, file: str, load_data: bool):
         """Contructor de la classe Arena."""
+        self._users = {}
+        self._users_id = {}
+        self._in = {}
+        self._current_games = {}
+        self._file = file
+
+        if load_data:
+            self.load_arena()
 
     def register(self, username: str) -> None:
         """Registrar un nou usuari, tot donant-li un identificador únic."""
@@ -60,21 +67,21 @@ class Arena:
         if username in self._users:
             raise RegistrationError(f'{username} is already taken.')
         
-        id = randint(100000, 999999)
-        while id in self._users_id:       # Asegurar que no repetim identificador
-            id = randint(100000, 999999)
+        id = self._generate_id(set(self._users_id))
 
         user = User(id, username, 0, 0, [])
         self._users[username] = user
         self._users_id[id] = username
+        self.save_arena() # Guardar els canvis
 
         print("User", username, "has been registered successfully.")
     
     def unregister(self, user: User) -> None:
         """Dona de baixa un usuari. Si l'usuari no estava registrat no dona error."""
 
-        del self._users[user.username]
-        del self._users_id[user.id]
+        self._users.pop(user.username, None)  # No aixeca error si no hi és
+        self._users_id.pop(user.id, None)
+        self.save_arena()
 
     def login(self, name: str) -> None:
         """Permet a un usuari entrar a l'aplicació mitjançant el seu nom."""
@@ -90,7 +97,7 @@ class Arena:
         """Permet a un usuari sortir de l'aplicació mitjançant el seu nom. 
         Si no havia iniciat sessió no dona error."""
         
-        del self._in[username]
+        self._in.pop(username, None)
         print("User", username, "has logged out successfully.")
 
     def registered_users(self) -> list[User]:
@@ -132,54 +139,51 @@ class Arena:
         if not (user1.ended_last_game() and user2.ended_last_game()):
             raise GameError("You can't play two games at the same time!")
 
-        id = randint(100000,999999)
-        while id in self._current_games:            # Assegurar que no repetim identificador.
-            id = randint(100000,999999)
+        id = self._generate_id(set(self._current_games))
         
         seed = generate_seed()
         cup = DiceCup(seed)
-        game = Game(id, seed, cup, (user1, user2), Board(cup.roll()), [])
+        game = Game(id, seed, cup, (user1, user2), Board(cup.roll()), [], False)
 
         user1.games.append(game)
         user2.games.append(game)
         self._current_games[id] = game
-
+        
+        self.save_arena()
         return game
 
-    def play(self, game: Game, move: Move) -> None:
-        """Permetre als usuaris realitzar una partida. Precondició: el joc s'ha d'haver creat mitjançant
+    def play(self, game: Game, move: Move) -> Game:
+        """Permetre als usuaris jugar un moviment en una partida. Precondició: el joc s'ha d'haver creat mitjançant
         la funció new_game. El user1 és el blanc i el user2 és el negre sempre."""
 
         user1, user2 = game.players[0], game.players[1]
-        print(f'{user1.username} is the white player and {user2.username} is the black player.')
+        board, moves = game.board.copy(), game.moves
 
-        board = game.board
-        show(board)
-        while not board.over():
-            print(f"{user1.username}! It's your turn.")
-            move = human_vs_human.read_move(board)
-            game.moves.append(move)
-            board = board.play(move)
-            board = board.next(game.cup.roll())
-            show(board)
-
-            if not board.over():
-                print(f"Show us what you've got {user2.username}")
+        if not board.over():
+            if board.current() == BLACK:          # Girar el tauler en el cas del jugador negre
                 board = board.flip()
-                move = human_vs_human.read_move(board)
-                game.moves.append(move)
+
+            if board.is_valid_move(move):
+                moves.append(move)
                 board = board.play(move)
+            else:
+                raise GameError("Invalid move!")
+            
+            if board.current() == BLACK:          # Tornar a posar el tauler com hauria d'estar
                 board = board.flip()
-                board = board.next(game.cup.roll())
-                show(board)
 
-        print(f"Winner: {f'{user1.username}' if board.winner() == WHITE else f'{user2.username}'}")
-        print(f"Seed: {game.seed}")
+        if board.over():
+            self._update_game(board.winner(), user1, user2)
+            self._current_games.pop(game.id, None)
+            game.board, game.end = board, True
 
-        self._update_games(board.winner(), user1, user2)
-        del self._current_games[game.id]
+            self.save_arena()  # Actualitzar els nous canvis
+            return game
+        
+        return Game(game.id, game.seed, game.cup, game.players, board, moves, False)
+        
 
-    def _update_games(self, winner: OptionalPlayer, user1: User, user2: User) -> None:
+    def _update_game(self, winner: OptionalPlayer, user1: User, user2: User) -> None:
         """Actualitza el nombre de partides guanyades i jugades de dos usuaris donats. 
         Prec: user1 és el que ha jugat amb les blanques, user2 amb les negres."""
 
@@ -195,6 +199,12 @@ class Arena:
         "Obtenir la llista de totes les partides d'un usuari."
 
         return user.games
+    
+    def current_games(self) -> list[int]:
+        "Obtenir la llista dels identificadors de les partides que estan en curs a l'arena. "
+
+        return list(self._current_games)
+    
 
     def find_game(self, user: User, id_game: int) -> Game|int:
         """Obtenir una partida en particular d'un usuari. Si és acabada cal retornar llavor del gobelet."""
@@ -215,5 +225,33 @@ class Arena:
         """Classificació dels usuaris, ordenats per percentatge de partides guanyades."""
 
         users = list(self._users.values())
-        users.sort(key=lambda user: - user.wins / user.num_games if user.num_games > 0 else 0)
+        users.sort(key=lambda user: (- user.wins / user.num_games) if user.num_games > 0 else 0)
         return users
+    
+    def _generate_id(self, exisitng_ids: set[int]) -> int:
+
+        id = randint(100000, 999999)
+        while id in exisitng_ids:
+            id = randint(100000, 999999)
+
+        return id
+    
+    def save_arena(self) -> None:
+        """Guarda les dades del servidor en un fitxer. No guarda els usuaris connectats perquè 
+        representa que es torna a iniciar el servidor."""
+
+        f = open(self._file,'wb')
+        pickle.dump((self._users, self._users_id, self._in, self._current_games), f)
+        f.close()
+
+    def load_arena(self) -> None:
+        """Carrega les dades guardades a un fitxer a l'arena."""
+
+        try:
+            f = open(self._file, 'rb')
+            if f:
+                self._users, self._users_id, self._in, self._current_games = pickle.load(f)
+            f.close()
+
+        except:
+            print("No previous data found. Starting a new arena...")
