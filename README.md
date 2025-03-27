@@ -19,7 +19,8 @@ Finalment, si no hi ha moviments vàlids cal prèmer ENTER.
 
 Les fitxes vermelles corresponen al jugador blanc i les fitxes verdes al jugador verd. El blanc va d'esquerra a dreta i el negre a l'inrevés. Veureu que quan és el torn del jugador negre els números de les caselles van cap a l'altre sentit, és per facilitar a aquest jugador les seves tirades.
 
-+ **Exemple per escriure moviments**
+
+**Exemple per escriure moviments**
 ![terminal](images/Moviments1.png 'terminal')
 
 És el torn del blanc. Suposem que volem moure de la 12 a la 19 utilitzant els dos daus en la mateixa fitxa.
@@ -32,7 +33,8 @@ Volem moure de la 17 a la 22 i de la 1 a la 3.
         >>> 17 22  1 3
         >>> 1 3  17 22       # En aquest cas les dues entrades són correctes
 
-+ **Exemple treure de la barra i daus dobles**
+
+**Exemple treure de la barra i daus dobles**
 ![terminal](images/ex_bar.png 'terminal')
 
 Torn del negre. Fixeu-vos com les caselles van en sentit contrari. Hem de treure una fitxa de la barra i a més tenim daus dobles. La tirada ha de començar amb -1 obligatòriament. Alguns moviments **vàlids** serien:
@@ -40,13 +42,14 @@ Torn del negre. Fixeu-vos com les caselles van en sentit contrari. Hem de treure
         >>> -1 5  5 10  10 15  17 22
         >>> -1 5  13 18  12 17  12 17
 
+
 Alguns moviments **incorrectes**:
 
         >>> 8 13  8 13  13 18  13 18       # No hem tret la de la barra
         >>> 8 13  -1 5  13 18  13 18       # La de la barra ha de ser la **primera** en sortir
         >>> -1 5                           # Moviment massa curt, s'han d'utilitzar tots els daus possibles    
 
-+ **Exemple treure fitxes fora**
+**Exemple treure fitxes fora**
 ![terminal](images/bear_off.png 'terminal')
 
 És el torn del negre. Suposem que volem moure de la 22 a fora i la 22 una altra vegada fora.
