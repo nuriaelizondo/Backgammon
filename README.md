@@ -14,7 +14,7 @@ Per tal de poder jugar s'ha dexecutar el programa `human_vs_human` (si es vol ju
 
 
 + **Exemple**
-![terminal](images/moviments1.png 'terminal')
+![terminal](images/Moviments1.png 'terminal')
 >>> TENIR EN COMPTE SI NO HI HA MOVIMENTS V
 
 ## Decisions disseny
