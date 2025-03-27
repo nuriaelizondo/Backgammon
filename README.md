@@ -105,15 +105,15 @@ Pel que fa als aspectes que he comentat abans, he puntuat positivament treure fi
 ## Arena
 Aquest últim mòdul és el que la pàctica deixava més lliure. He decidit implementar les classes `User` i `Game` mitjançant dataclasses:
 
-        ```python
-        @dataclass
-        class User:
-            id: int
-            username: str
-            wins: int
-            num_games: int
-            games: list['Game']
-        ```
+```python
+@dataclass
+class User:
+    id: int
+    username: str
+    wins: int
+    num_games: int
+    games: list['Game']
+```
 La classe `User` consta de 5 paràmetres. **Id** és l'identificador, que és un número aleatori prou gran que serveix per diferenciar usuaris. Aquest és únic. El **username** (nom d'usuari) he decidit que també ha de ser únic, igual que passa en molts jocs. Utilitzar nom d'usuari permet posar noms més creatius i originals que no pas si poses el teu nom normal. **wins** indica quantes partides ha guanyat l'usuari i **num_games** quantes n'ha jugat. Finalment, **games** és el llistat de totes les partides que ha jugat.
 
         ```python
