@@ -1,19 +1,28 @@
 # Backgammon projecte AP2
 ## Presentació/descripció 
 Aquest projecte consisteix en el desenvolupament del nucli d'un servidor de **Backgammon**.
-El sistema gestiona la lògica del joc, incloent-hi la validació de moviments, torns dels jugadors... És a dir, assegura que es compleixen les normes del joc. Permet jugar partides entre dos humans, un humà contra un bot i partides de bot contra bot. S'ha creat també tot un mòdul per poder gestionar usuaris i partides.
 
-Finalment, s'han desenvolupat proves unitàries per asegurar el funcionament correcte de les funcions prinipals.
+El sistema gestiona la lògica del joc, incloent-hi la validació de moviments, torns dels jugadors... És a dir, assegura que es compleixen les normes del joc. Permet jugar partides entre dos humans, un humà contra un bot i partides de bot contra bot. A més, s'ha creat un mòdul específic per poder gestionar usuaris i partides.
+
+Finalment, s'han desenvolupat proves unitàries per asegurar el funcionament correcte de les funcions principals.
 
 ## Estructura
 
-+ `board.py`: descripción de la funcionalidad 1
-- `human_vs_human`: descripción de la funcionalidad 2
-* `bot.py`: descripción de la funcionalidade 2a relacionada con la funcionalidad 2
-+ `arena.py`: descripción de la funcionalidad 3
+El projecte consta de quatre grans parts:
+
++ `board.py`: mòdul en el qual s'implementa la classe Board, que aplica tota la lògica del joc.
+- `human_vs_human`: programa que permet jugar una partida entre dues persones des de la terminal de l'ordinador.
+* `bot.py`: implementació d'un bot, donat un tauler retorna el millor moviment. Aquest bot permet jugar partides d'humpa contra bot i bot contra bot.
++ `arena.py`: permet emmagatzemar usuaris i disputar partides entre aquests.
+
+En aquest document estan explicats amb més detall els diferents aspectes que s'han tingut en compte en aquestes diferents parts. Principalment, s'esmenten les decisions de disseny què s'han pres i s'explica detalladament l'estructura de parts del programa per si es necessita en algun moment aquesta informació. 
+
+Abans d'això hi ha un petit apartat per aprendre com s'han d'escriure els moviments per jugar.
 
 
 ## Com jugar?
+Abans d'intentar jugar cal tenir clares les regles del joc, en aquest link les podeu trobar ben explicades:  https://www.bkgm.com/rules.html
+
 Per tal de poder jugar s'ha dexecutar el programa `human_vs_human` (si es vol jugar persona contra persona) o el programa `human_vs_bot` (si es vol jugar contra la màquina) a la terminal. Els moviments es llegeixen a través de la funció `read_move()`. Els moviments que es volen fer en una tirada s'han de posar tots **a la mateixa línia**. Has de posar de quin punt a quin punt vols anar. Escribint cada moviment el seu inici i el seu final. Els números que s'han de posar són els que apareixen al tauler (de l'1 al 24). Per treure fitxes de la barra es considera que és la posició -1.
 
 > [!WARNING]
@@ -64,12 +73,6 @@ Alguns moviments **incorrectes**:
 
 
 
-## Decisions disseny
-Cada usuari té un identificador i un username.
-
-rad_move2 llegeix i valida un mov
-read_move demana un mov fins que no s'aixequi cap excepció
-
 ## Board
 ### Valid_moves
 La funció `valid_moves()` es recolza en quatre funcions auxiliars per tal de poder donar tots els moviments vàlids del tauler. En primer lloc, `valid_moves_not_double` prepara les possibles combinacions de salts amb uns daus donats. Prova a moure dues vegades la mateixa fitxa, i després prova a moure una segona diferent. Abans d'afegir el moviment es crida a `add_if_valid`. Si una vegada es proven totes les combinacions la llista segueix buida, aleshores es proven els moviments amb només un dau (el més gran), i si continua buida, alsehores es prova amb el més petit.
@@ -100,5 +103,6 @@ Implícitament, també es té en compte avançar les fitxes més llunyanes. Aix�
 Pel que fa als aspectes que he comentat abans, he puntuat positivament treure fitxes fora i matar l'adversari, però aquesta última acció no suma tant. He decidit fer-ho així perquè sinó es feia massa pesat si el bot matava tota l'estona. A més, no sempre surt a compte matar. Deixar fitxes soles (bloats) penalitza. Aquesta penalització es fa per trams; com més avançada està la fitxa pitjor. 
 
 ## Arena
+Cada usuari té un identificador i un username.
 
 ## Tests
