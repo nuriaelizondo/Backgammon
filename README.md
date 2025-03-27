@@ -24,8 +24,37 @@ Les fitxes vermelles corresponen al jugador blanc i les fitxes verdes al jugador
 
 És el torn del blanc. Suposem que volem moure de la 12 a la 19 utilitzant els dos daus en la mateixa fitxa.
 
-        >>> 12 14 14 19  # primer utilitzem el dau 2 i després el cinc, fent una parada a la casella 14
+        >>> 12 14  14 19 # primer utilitzem el dau 2 i després el cinc, fent una parada a la casella 14
         >>> 12 19        # Això seria incorrecte
+
+Volem moure de la 17 a la 22 i de la 1 a la 3.
+
+        >>> 17 22  1 3
+        >>> 1 3  17 22       # En aquest cas les dues entrades són correctes
+
++ **Exemple treure de la barra i daus dobles**
+![terminal](images/ex_bar.png 'terminal')
+
+Torn del negre. Fixeu-vos com les caselles van en sentit contrari. Hem de treure una fitxa de la barra i a més tenim daus dobles. La tirada ha de començar amb -1 obligatòriament. Alguns moviments **vàlids** serien:
+
+        >>> -1 5  5 10  10 15  17 22
+        >>> -1 5  13 18  12 17  12 17
+
+Alguns moviments **incorrectes**:
+
+        >>> 8 13  8 13  13 18  13 18       # No hem tret la de la barra
+        >>> 8 13  -1 5  13 18  13 18       # La de la barra ha de ser la **primera** en sortir
+        >>> -1 5                           # Moviment massa curt, s'han d'utilitzar tots els daus possibles    
+
++ **Exemple treure fitxes fora**
+![terminal](images/bear_off.png 'terminal')
+
+És el torn del negre. Suposem que volem moure de la 22 a fora i la 22 una altra vegada fora.
+
+        >>> 22 25  22 28    # Correcte
+        >>> 22 25  22 25    # Incorrecte -> s'han de sumar exactament els daus
+
+
 
 ## Decisions disseny
 Cada usuari té un identificador i un username.
