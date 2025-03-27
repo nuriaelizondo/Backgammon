@@ -75,12 +75,12 @@ Alguns moviments **incorrectes**:
 
 ## Board
 ### Valid_moves
-La funció `valid_moves()` es recolza en quatre funcions auxiliars per tal de poder donar tots els moviments vàlids del tauler. En primer lloc, `valid_moves_not_double` prepara les possibles combinacions de salts amb uns daus donats. Prova a moure dues vegades la mateixa fitxa, i després prova a moure una segona diferent. Abans d'afegir el moviment es crida a `add_if_valid`. Si una vegada es proven totes les combinacions la llista segueix buida, aleshores es proven els moviments amb només un dau (el més gran), i si continua buida, alsehores es prova amb el més petit.
+La funció `valid_moves()` es recolza en quatre funcions auxiliars per tal de poder donar tots els moviments vàlids del tauler. En primer lloc, `valid_moves_not_double` prepara les possibles combinacions de salts amb uns daus donats. Prova a moure dues vegades la mateixa fitxa, i després prova a moure una segona diferent. Abans d'afegir el moviment es crida a `add_if_valid`. Si una vegada es proven totes les combinacions la llista segueix buida, aleshores es proven els moviments amb només un dau (el més gran), i si continua buida, aleshores es prova amb el més petit.
 
 + **_valid_moves_not_double:** genera les combinacions inicials
 - **_add_if_valid:** s'encarrega d'agefir el moviment si és vàlid, això ho fa cridant `validate`
-* **_validate:** comprova que el moviment és vàlid amb la certesa que aquest moviment ha estat generat per - + `valid_moves_not_double`. Per tant, hi ha coses que no comprova, com per exemple que s'utilitzin els daus que han tocat a la tirada. Com coneixem els moviments que arriben a `validate`, tenim la garantia que algunes coses no passaran.
-- **_valid_moves_double:** prova a fer els primers dos moviments, generant-los amb `valid_moves_not_double`. Per cada moviment, el juga en un tauler intermig i torna a general els moviments vàlids "simples" d'aquest nou tauler. Per acabar junta els primers dos moviments amb els dos últims (totes les combinacions) intentant evitar repeticions.
+* **_validate:** comprova que el moviment és vàlid amb la certesa que aquest moviment ha estat generat per `valid_moves_not_double`. Per tant, hi ha coses que no comprova, com per exemple que s'utilitzin els daus que han tocat a la tirada. Com coneixem els moviments que arriben a `validate`, tenim la garantia que algunes coses no passaran.
+- **_valid_moves_double:** prova a fer els primers dos moviments, generant-los amb `valid_moves_not_double`. Per cada moviment, el juga en un tauler intermig i torna a general els moviments vàlids "simples" d'aquest nou tauler. Per acabar, junta els primers dos moviments amb els dos últims (totes les combinacions) intentant evitar repeticions.
 
 > [!IMPORTANT]
 > Totes quatre són funcions privades perquè individualment NO retornarien els moviments vàlids per tots els cassos. Com ja he dit, són funcions auxiliars.
@@ -88,10 +88,10 @@ La funció `valid_moves()` es recolza en quatre funcions auxiliars per tal de po
 Finalment, `valid_moves` simplement el que fa és distingir si s'ha de fer un moviment amb daus dobles o no.
 
 ### Altres funcions
-Per tal de poder implementar la lògica del joc, he hagut de crear altres funcions privades específiques: `_can_bear_of`, `_occupied` i `_opponent`. Totes tres són funcions prou senzilles, és a dir, amb veure l'especificació de cadascuna ja és prou per saber què fan.
+Per poder implementar la lògica del joc, he hagut de crear altres funcions privades específiques: `_can_bear_of`, `_occupied` i `_opponent`. Totes tres són funcions prou senzilles, és a dir, amb veure l'especificació de cadascuna ja és prou per saber què fan.
 
 ## El bot
-Per fer el bot he implementat la funció `score`, que donat un tauler et retorna la seva puntuació, tal com s'indicava a la pràctica. El bot escull el moviment que dona lloc altauler de millor puntuació.
+Per fer el bot he implementat la funció `score`, que donat un tauler et retorna la seva puntuació, tal com s'indicava a la pràctica. El bot escull el moviment que dona lloc al tauler de millor puntuació.
 Per puntuar un tauler he tingut en compte les següents coses: 
 
 - Fitxes que es queden soles, especialment si es troben en posicions avançades del tauler
@@ -103,6 +103,17 @@ Implícitament, també es té en compte avançar les fitxes més llunyanes. Aix�
 Pel que fa als aspectes que he comentat abans, he puntuat positivament treure fitxes fora i matar l'adversari, però aquesta última acció no suma tant. He decidit fer-ho així perquè sinó es feia massa pesat si el bot matava tota l'estona. A més, no sempre surt a compte matar. Deixar fitxes soles (bloats) penalitza. Aquesta penalització es fa per trams; com més avançada està la fitxa pitjor. 
 
 ## Arena
+Aquest últim mòdul és el que la pàctica deixava més lliure. He decidit implementar les classes `User` i `Game` mitjançant dataclasses:
+
+        ```
+        @dataclass
+        class User:
+            id: int
+            username: str
+            wins: int
+            num_games: int
+            games: list['Game']
+        ```
 Cada usuari té un identificador i un username.
 
 ## Tests
