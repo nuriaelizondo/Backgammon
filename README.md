@@ -154,5 +154,7 @@ En el cas de l'arena, hi ha dues funcions de tests per van provant les diferents
 
 ## Prova-ho tu mateix!!
 Ara que ja coneixes el funcionament del projecte, et convido a provar-lo!
+
 Només cal seguir les instruccions de la secció **Com jugar?** i podràs desafiar a un amic o posar a prova el bot.
-Espero que gaudeixis jugant al Backgammon.
+
+Espero que gaudeixis jugant al Backgammon!
