@@ -4,6 +4,7 @@ import pickle, pytest
 
 arena = Arena('arena.dat', True)
 
+
 def test_register_unregister_login_logout():
     """Comprova si register, unregister, login i logout funcionen correctament."""
     not_registered_user = User(123456, "Impostor", 10, 10, [])

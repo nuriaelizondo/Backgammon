@@ -1,18 +1,23 @@
 # Backgammon projecte AP2
 ## Presentació/descripció 
+Aquest projecte consisteix en el desenvolupament del nucli d'un servidor de **Backgammon**.
+El sistema gestiona la lògica del joc, incloent-hi la validació de moviments, torns dels jugadors... És a dir, assegura que es compleixen les normes del joc. Permet jugar partides entre dos humans, un humà contra un bot i partides de bot contra bot. S'ha creat també tot un mòdul per poder gestionar usuaris i partides.
+
+Finalment, s'han desenvolupat proves unitàries per asegurar el funcionament correcte de les funcions prinipals.
+
+## Estructura
 
 + `board.py`: descripción de la funcionalidad 1
 - `human_vs_human`: descripción de la funcionalidad 2
 * `bot.py`: descripción de la funcionalidade 2a relacionada con la funcionalidad 2
 + `arena.py`: descripción de la funcionalidad 3
 
-## Estructura
 
 ## Com jugar?
 Per tal de poder jugar s'ha dexecutar el programa `human_vs_human` (si es vol jugar persona contra persona) o el programa `human_vs_bot` (si es vol jugar contra la màquina) a la terminal. Els moviments es llegeixen a través de la funció `read_move()`. Els moviments que es volen fer en una tirada s'han de posar tots **a la mateixa línia**. Has de posar de quin punt a quin punt vols anar. Escribint cada moviment el seu inici i el seu final. Els números que s'han de posar són els que apareixen al tauler (de l'1 al 24). Per treure fitxes de la barra es considera que és la posició -1.
 
 > [!WARNING]
-> Si vols treure fitxes fora i es passen del 24, NO s'ha de posar sempre 35. S'ha de posar el que sumarien els daus **exactament**.
+> Si vols treure fitxes fora i es passen del 24, NO s'ha de posar sempre 25. S'ha de posar el que sumarien els daus **exactament**.
 
 Pel que fa a aquest últim avis... Si per exemple tenim una fitxa a la posició 22 i com a dau tenim un 5, per treure-la fora hauríem de posar: 22 27. (22 + 5 = 27)
 Finalment, si no hi ha moviments vàlids cal prèmer ENTER.
@@ -46,7 +51,7 @@ Torn del negre. Fixeu-vos com les caselles van en sentit contrari. Hem de treure
 Alguns moviments **incorrectes**:
 
         >>> 8 13  8 13  13 18  13 18       # No hem tret la de la barra
-        >>> 8 13  -1 5  13 18  13 18       # La de la barra ha de ser la **primera** en sortir
+        >>> 8 13  -1 5  13 18  13 18       # La de la barra ha de ser la primera en sortir
         >>> -1 5                           # Moviment massa curt, s'han d'utilitzar tots els daus possibles    
 
 **Exemple treure fitxes fora**

@@ -18,7 +18,7 @@ def main() -> None:
         show(board)
 
         if not board.over():
-            print("Black move")
+            print("Bot move")
             board = board.flip()
             move = bot(board)
             board = board.play(move)
