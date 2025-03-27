@@ -116,29 +116,29 @@ class User:
 ```
 La classe `User` consta de 5 paràmetres. **Id** és l'identificador, que és un número aleatori prou gran que serveix per diferenciar usuaris. Aquest és únic. El **username** (nom d'usuari) he decidit que també ha de ser únic, igual que passa en molts jocs. Utilitzar nom d'usuari permet posar noms més creatius i originals que no pas si poses el teu nom normal. **wins** indica quantes partides ha guanyat l'usuari i **num_games** quantes n'ha jugat. Finalment, **games** és el llistat de totes les partides que ha jugat.
 
-        ```python
-        @dataclass
-        class Game:
-            id: int
-            seed: int
-            cup: DiceCup
-            players: tuple[User,User]
-            board: Board
-            moves: list[Move]
-            end: bool
-        ```
+```python
+@dataclass
+class Game:
+    id: int
+    seed: int
+    cup: DiceCup
+    players: tuple[User,User]
+    board: Board
+    moves: list[Move]
+    end: bool
+```
 La classe `Game` serveix per emmagatzemar una partida entre dos jugadors. Consta de 7 paràmetres. **id** és l'identificador que funciona de forma idèntica al dels usuaris. **seed** guarda el valor de la llavor del joc. **cup** serveix per poder anar tirant els daus amb aquella llavor inicial. **players** indica quins són els dos jugadors que duen a terme la partida, el primer jugador sempre és el blanc. **board** és el tauler del joc. **moves** és el llistat de tots els moviments realitzats a la partida i **end** indica si la partida està acabada o no.
 
 La classe `Arena` té aquesta estructura:
 
-        ```python
-        class Arena:
-        _users: dict[str, User]            # Guardar els usuaris REGISTRATS amb el seu nom com a clau
-        _users_id: dict[int, str]          # Veure el nom d'un usuari mitjançant el seu identificador
-        _in: dict[str, User]               # Usuaris DINS de l'aplicació
-        _current_games: dict[int, Game]    # Partides que estan en curs
-        _file: str                         # Guardar la informació de l'arena en un fitxer
-        ```
+```python
+class Arena:
+_users: dict[str, User]            # Guardar els usuaris REGISTRATS amb el seu nom com a clau
+_users_id: dict[int, str]          # Veure el nom d'un usuari mitjançant el seu identificador
+_in: dict[str, User]               # Usuaris DINS de l'aplicació
+_current_games: dict[int, Game]    # Partides que estan en curs
+_file: str                         # Guardar la informació de l'arena en un fitxer
+```
 
 En aquest cas, els atributs són privats perquè no volem que la gent hi tingui accés. Dins d'aquesta classe es demanava la implementació de certes funcions. Totes elles estan ben especificades dins del mòdul `arena.py`. No obstant això, hi ha dues funcions a comentar:
 
