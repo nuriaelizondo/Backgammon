@@ -120,7 +120,7 @@ class Board:
         return self._dice.copy()
 
     def turn(self) -> int:
-        """Retorna 0 si és el torn del jugador que va amb les blanques o retorna 1 si li toca al de les negres."""
+        """Retorna en quina ronda de la partida es troba el joc."""
         return self._turn
 
     def current(self) -> OptionalPlayer:

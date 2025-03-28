@@ -51,7 +51,10 @@ class Arena:
     _file: str                         
 
     def __init__(self, file: str, load_data: bool):
-        """Contructor de la classe Arena."""
+        """Contructor de la classe Arena. Rep com a paràmetre el nom d'un fitxer. D'aquest fitxer es carregaran 
+        les dades de l'arena i es guardaran a mida que es vagin fent canvis. load_data és un booleà que indica
+        si cal agafar dades del fitxer."""
+
         self._users = {}
         self._users_id = {}
         self._in = {}
@@ -91,6 +94,7 @@ class Arena:
         
         self._in[name] = self._users[name]
         
+        self.save_arena()
         print("User", name, "has logged in successfully.")
      
     def logout(self, username: str) -> None:
@@ -98,6 +102,8 @@ class Arena:
         Si no havia iniciat sessió no dona error."""
         
         self._in.pop(username, None)
+        self.save_arena()
+
         print("User", username, "has logged out successfully.")
 
     def registered_users(self) -> list[User]:
@@ -229,7 +235,8 @@ class Arena:
         return users
     
     def _generate_id(self, exisitng_ids: set[int]) -> int:
-
+        """Genera un identificador, comprovant que no està en un conjunt donat."""
+        
         id = randint(100000, 999999)
         while id in exisitng_ids:
             id = randint(100000, 999999)

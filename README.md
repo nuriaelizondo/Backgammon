@@ -1,5 +1,5 @@
 # Backgammon projecte AP2
-## Presentació/descripció 
+## Descripció 
 Aquest projecte consisteix en el desenvolupament del nucli d'un servidor de **Backgammon**.
 
 El sistema gestiona la lògica del joc, incloent-hi la validació de moviments, torns dels jugadors... És a dir, assegura que es compleixen les normes del joc. Permet jugar partides entre dos humans, un humà contra un bot i partides de bot contra bot. A més, s'ha creat un mòdul específic per poder gestionar usuaris i partides.
@@ -23,7 +23,7 @@ Abans d'això hi ha un petit apartat per aprendre com s'han d'escriure els movim
 ## Com jugar?
 Abans d'intentar jugar cal tenir clares les regles del joc, en aquest enllaç les podeu trobar ben explicades:  https://www.bkgm.com/rules.html
 
-Per tal de poder jugar s'ha d'executar el programa `human_vs_human` (si es vol jugar persona contra persona) o el programa `human_vs_bot` (si es vol jugar contra la màquina) a la terminal. Els moviments es llegeixen a través de la funció `read_move()`. Els moviments que es volen fer en una tirada s'han de posar tots **a la mateixa línia**. Has de posar de quin punt a quin punt vols anar. Escrivint cada moviment amb el seu inici i el seu final. Els números que s'han de posar són els que apareixen al tauler (de l'1 al 24). Per treure fitxes de la barra es considera que és la posició -1.
+Per tal de poder jugar s'ha d'executar el programa `human_vs_human` (si es vol jugar persona contra persona) o el programa `human_vs_bot` (si es vol jugar contra la màquina) a la terminal. Els moviments es llegeixen a través de la funció `read_move()`. Els moviments que es volen fer en una tirada s'han de posar tots **a la mateixa línia**. Has de posar de quin punt a quin punt vols anar, escrivint cada moviment amb el seu inici i el seu final. Els números que s'han de posar són els que apareixen al tauler (de l'1 al 24). Per treure fitxes de la barra es considera que és la posició -1.
 
 > [!WARNING]
 > Si vols treure fitxes fora i es passen del 24, NO s'ha de posar sempre 25. S'ha de posar el que sumarien els daus **exactament**.
@@ -80,7 +80,7 @@ La funció `valid_moves()` es recolza en quatre funcions auxiliars per tal de po
 + **_valid_moves_not_double:** genera les combinacions inicials
 - **_add_if_valid:** s'encarrega d'afegir el moviment si és vàlid, això ho fa cridant `validate`
 * **_validate:** comprova que el moviment és vàlid amb la certesa que aquest moviment ha estat generat per `valid_moves_not_double`. Per tant, hi ha coses que no comprova, com per exemple que s'utilitzin els daus que han tocat a la tirada. Com coneixem els moviments que arriben a `validate`, tenim la garantia que algunes coses no passaran.
-- **_valid_moves_double:** prova a fer els primers dos moviments, generant-los amb `valid_moves_not_double`. Per cada moviment, el juga en un tauler intermig i torna a general els moviments vàlids "simples" d'aquest nou tauler. Per acabar, junta els primers dos moviments amb els dos últims (totes les combinacions) intentant evitar repeticions.
+- **_valid_moves_double:** prova a fer els primers dos moviments, generant-los amb `valid_moves_not_double`. Per cada moviment, el juga en un tauler intermig i torna a generar els moviments vàlids "simples" d'aquest nou tauler. Per acabar, junta els primers dos moviments amb els dos últims (totes les combinacions) intentant evitar repeticions.
 
 > [!IMPORTANT]
 > Totes quatre són funcions privades perquè individualment NO retornarien els moviments vàlids per tots els cassos. Com ja he dit, són funcions auxiliars.
@@ -148,9 +148,16 @@ En aquest cas, els atributs són privats perquè no volem que la gent hi tingui 
 ## Tests
 Per acabar, s'han reallitzat tests unitaris pels mòduls `board.py` i `arena.py`. Els altres no tenen test perquè són prou senzills i es basen en el Board.
 
-En els tests veureu que no hi ha test específics per **totes** les funcions, això és perquè, en alguns casos, provar que va bé una funció que inclou una altra funció implica que les dues han de funcionar com s'esperava. Aquest últim és el cas de `is_valid_move` (ja explicat anteriorment).
+En els tests veureu que no hi ha tests específics per **totes** les funcions, això és perquè, en alguns casos, provar que va bé una funció que inclou una altra funció implica que les dues han de funcionar com s'esperava. Aquest últim és el cas de `is_valid_move` (ja explicat anteriorment).
 
-En el cas de l'arena, hi ha dues funcions de tests per van provant les diferents funcions implementades a la classe en dos grans grups: registrar-se/login/.../logout i game. He decidit fer-ho d'aquesta manera perquè l'arena té certa continuïtat i he pensat que tenia més sentit seguir aquesta estructura. No són proves aïllades sinó que tot plegat té una relació.
+En el cas de l'arena, hi ha dues funcions de tests que van provant les diferents funcions implementades a la classe en dos grans grups: registrar-se/login/.../logout i game. He decidit fer-ho d'aquesta manera perquè l'arena té certa continuïtat i he pensat que tenia més sentit seguir aquesta estructura. No són proves aïllades sinó que tot plegat té una relació.
+
+## Llibreries utilitzades
+Per fer elsprogrames s'han utilitzat les següents llibreires:
+* yogi
+* pytest
+* pickle
+* random
 
 ## Prova-ho tu mateix!!
 Ara que ja coneixes el funcionament del projecte, et convido a provar-lo!
