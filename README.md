@@ -31,7 +31,7 @@ Per tal de poder jugar s'ha d'executar el programa `human_vs_human` (si es vol j
 Pel que fa a aquest últim avís... Si per exemple tenim una fitxa a la posició 22 i com a dau tenim un 5, per treure-la fora hauríem de posar: 22 27. (22 + 5 = 27)
 Finalment, si no hi ha moviments vàlids cal prémer ENTER.
 
-Les fitxes vermelles corresponen al jugador blanc i les fitxes verdes al jugador verd. El blanc va d'esquerra a dreta i el negre a l'inrevés. Veureu que quan és el torn del jugador negre els números de les caselles van cap a l'altre sentit, és per facilitar a aquest jugador les seves tirades.
+Les fitxes vermelles corresponen al jugador blanc i les fitxes verdes al jugador verd. El blanc va d'esquerra a dreta i el negre a l'inrevés. Veureu que, quan és el torn del jugador negre, els números de les caselles van cap a l'altre sentit, és per facilitar a aquest jugador les seves tirades.
 
 
 **Exemple per escriure moviments**
